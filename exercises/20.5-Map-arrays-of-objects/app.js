@@ -8,7 +8,15 @@ let people = [
 
 let simplifier = function(person) {
 	// Your code here
-	return person.name;
+	let today = new Date();
+	let age = today.getFullYear() - person.birthDate.getFullYear();
+	let thisBirthday = new Date(today.getFullYear(), person.birthDate.getMonth(), person.birthDate.getDate());
+
+	if (today < thisBirthday) {
+	  age -= 1;
+	}
+
+	return 'Hello, my name is ' + person.name + ' and I am ' + age + ' years old';
 };
 
 console.log(people.map(simplifier));
